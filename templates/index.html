@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Talent Evaluator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>Evaluador de Talento AI</h1>
+    <div class="form-container">
+        <form action="/evaluate" method="POST">
+            <label for="job_description">Descripción del Puesto (Job Description):</label>
+            <textarea id="job_description" name="job_description" required placeholder="Ingresa los requisitos del puesto..."></textarea>
+
+            <label for="cv">CV del Candidato:</label>
+            <textarea id="cv" name="cv" required placeholder="Ingresa el currículum del candidato..."></textarea>
+
+            <button type="submit">Evaluar Candidato</button>
+        </form>
+    </div>
+</body>
+</html>

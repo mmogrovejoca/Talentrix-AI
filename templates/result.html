@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados de Evaluación AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>Informe Ejecutivo de Evaluación</h1>
+    <div class="result-container">
+        <div class="score-box">
+            <h2>{{ score }}%</h2>
+            <p>Compatibilidad Global</p>
+        </div>
+
+        <div class="section">
+            <h3>Resumen del Candidato</h3>
+            <p>{{ summary }}</p>
+        </div>
+
+        <div class="section">
+            <h3>Fortalezas Principales</h3>
+            <ul>
+                {% for f in strengths %}
+                <li>{{ f }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3>Brechas Identificadas y Riesgos</h3>
+            <ul>
+                {% for w in weaknesses %}
+                <li>{{ w }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3>Preguntas Sugeridas para Entrevista</h3>
+            <ul>
+                {% for q in questions %}
+                <li>{{ q }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3>Recomendación Final</h3>
+            <p><strong>{{ recommendation }}</strong></p>
+        </div>
+
+        <a href="/" class="back-link">&larr; Evaluar otro candidato</a>
+    </div>
+</body>
+</html>
